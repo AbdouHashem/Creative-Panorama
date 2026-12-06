@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--sky-bottom);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--ink);
+    background: transparent;
+  }
+
+  /* Arabic typography rules: never letter-space Arabic text, no italics */
+  * {
+    letter-spacing: 0 !important;
+    font-style: normal !important;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--dome-blue);
+    outline-offset: 3px;
+  }
+}
+
+/* Fixed Day-Cycle Sky Canvas */
+.day-cycle-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  transition: background 120ms linear;
+}
+
+.day-cycle-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(15, 27, 69, var(--sky-scrim-opacity)) 0%,
+    rgba(15, 27, 69, calc(var(--sky-scrim-opacity) * 1.15)) 100%
+  );
+}
+
+/* Arch masks & transitions */
+.arch-frame {
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+}
+
+/* Door open clip-path reveal */
+.arch-door-reveal {
+  clip-path: inset(12% 10% 0% 10% round 999px 999px 0 0);
+  opacity: 0.7;
+  transform: translateY(24px) scale(0.96);
+  transition:
+    clip-path 850ms var(--ease-entrance),
+    opacity 750ms var(--ease-entrance),
+    transform 850ms var(--ease-entrance);
+}
+
+.arch-door-reveal.is-open {
+  clip-path: inset(0% 0% 0% 0% round 999px 999px 0 0);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Highlight marker wipe (RTL: right to left) */
+.highlight-wipe {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.22em;
+  padding-block: 0.04em;
+  color: var(--white);
+  z-index: 1;
+}
+
+.highlight-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--dome-blue);
+  border-radius: 10px;
+  z-index: -1;
+  transform-origin: right center;
+  transform: scaleX(0);
+  transition: transform 700ms var(--ease-entrance) 180ms;
+}
+
+.highlight-wipe.is-revealed::before {
+  transform: scaleX(1);
+}
+
+/* Sea-wave highlight marker for Hero ("قارون") */
+.highlight-wave {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.34em;
+  padding-block: 0.14em 0.22em;
+  color: var(--white);
+  z-index: 1;
+}
+
+.highlight-wave-svg {
+  position: absolute;
+  inset: -4% -4% -6% -4%;
+  width: 108%;
+  height: 110%;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 780ms var(--ease-entrance) 180ms;
+}
+
+.highlight-wave.is-revealed .highlight-wave-svg {
+  clip-path: inset(0 0 0 0);
+}
+
+/* 3D Flip Card utilities for Events section */
+.flip-perspective {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease-entrance);
+}
+
+.flip-card:hover .flip-inner,
+.flip-card[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Boarding-pass ticket perforated notches */
+.ticket-perforated {
+  position: relative;
+}
+
+.ticket-divider {
+  position: relative;
+  border-block-start: 2px dashed rgba(27, 43, 102, 0.18);
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: var(--sky-bottom);
+  box-shadow: inset 0 2px 6px rgba(27, 43, 102, 0.12);
+}
+
+.ticket-divider::before {
+  inset-inline-start: -39px;
+}
+
+.ticket-divider::after {
+  inset-inline-end: -39px;
+}
+
+/* Tea steam animation */
+@keyframes steamRise {
+  0% {
+    transform: translateY(6px) scaleX(0.95);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-28px) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+.tea-steam-path {
+  animation: steamRise 3.2s ease-in-out infinite;
+}
+
+.tea-steam-path:nth-child(2) {
+  animation-delay: 0.9s;
+}
+
+.tea-steam-path:nth-child(3) {
+  animation-delay: 1.8s;
+}
+
+/* Water tap ripple ring */
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.water-ripple-ring {
+  animation: rippleExpand 950ms var(--ease-entrance) forwards;
+}
+
+/* Hide scrollbars nicely for horizontal strip */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced Motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arch-door-reveal,
+  .highlight-wipe::before,
+  .flip-inner {
+    transition: opacity 200ms ease !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .highlight-wipe::before {
+    transform: scaleX(1) !important;
+  }
+
+  .highlight-wave-svg {
+    clip-path: none !important;
+    transition: opacity 200ms ease !important;
+  }
+
+  .tea-steam-path,
+  .water-ripple-ring {
+    animation: none !important;
+  }
+}

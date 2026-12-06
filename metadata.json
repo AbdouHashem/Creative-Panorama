@@ -1,0 +1,8 @@
+{
+  "name": "نيو بانوراما ريزورت — New Panorama Resort",
+  "description": "نموذج مبدئي للصفحة الرئيسية لمنتجع نيو بانوراما ريزورت على بحيرة قارون، الفيوم — رحلة ليوم كامل من الفجر حتى الصباح التالي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,42 @@
+:root {
+  /* Brand */
+  --dome-blue: #1f3fb8;
+  --navy: #1b2b66;
+  --white: #ffffff;
+  --sky-pale: #cfe3f7;
+  --sand: #e9d9bd;
+  --turquoise: #1fa6a3;
+  --sun: #f2b632;
+  --tent-red: #c8352b;
+
+  /* Text (updated dynamically by day-cycle) */
+  --ink: #1b2b66;
+  --ink-soft: #2e407d;
+  --ink-inverse: #ffffff;
+
+  /* Driven by the day-cycle */
+  --sky-top: #f6d6c4;
+  --sky-bottom: #bcd7f0;
+  --sky-scrim-opacity: 0;
+  --day-progress: 0;
+
+  /* Surfaces & Shapes */
+  --radius-arch: 999px 999px 0 0;
+  --radius-card: 24px;
+  --radius-input: 16px;
+  --radius-pill: 9999px;
+  --shadow-blue: 0 20px 60px -20px rgba(27, 43, 102, 0.25);
+  --shadow-blue-soft: 0 12px 36px -14px rgba(27, 43, 102, 0.16);
+
+  /* Motion */
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typography */
+  --font-sans: 'Alexandria', system-ui, -apple-system, sans-serif;
+  --text-hero: clamp(56px, 11.5vw, 176px);
+  --text-section: clamp(38px, 6.2vw, 96px);
+  --text-sub: clamp(20px, 2.3vw, 30px);
+  --text-body: clamp(16px, 1.15vw, 19px);
+  --text-caption: 14px;
+}
