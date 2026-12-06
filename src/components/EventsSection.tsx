@@ -94,7 +94,7 @@ export const EventsSection: React.FC = () => {
                     </div>
 
                     <div className="mt-4 space-y-1.5">
-                      <h3 className="text-xl font-bold">{ev.title}</h3>
+                      <h3 className="arabic-display text-xl font-bold">{ev.title}</h3>
                       <p className="text-sm text-white/75">{ev.date}</p>
                     </div>
 
@@ -108,7 +108,7 @@ export const EventsSection: React.FC = () => {
                   <div className="flip-face flip-face-back flex flex-col justify-between rounded-[24px] border border-white/30 bg-[#1B2B66] p-7 text-white shadow-[var(--shadow-blue)]">
                     <div className="space-y-4">
                       <p className="text-xs font-medium text-[var(--sun)]">{ev.date}</p>
-                      <h3 className="text-2xl font-bold">{ev.title}</h3>
+                      <h3 className="arabic-display text-2xl font-bold">{ev.title}</h3>
                       <p className="leading-[1.75] text-white/90">{ev.details}</p>
                     </div>
 

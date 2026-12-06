@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { contentAr } from '../content/content.ar';
 import { ArchPhotoFrame } from './ArchPhotoFrame';
 
@@ -15,12 +15,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartDay }) => {
     return () => window.cancelAnimationFrame(raf);
   }, []);
 
-  const { headlineParts, sub, cta, scrollHint, image } = contentAr.hero;
+  const { headlineParts, sub, cta, image } = contentAr.hero;
 
   return (
     <section
       id="hero"
-      className="relative mx-auto flex min-h-[calc(100dvh-96px)] max-w-[1280px] flex-col items-center justify-between px-4 pt-6 pb-10 sm:px-8 sm:pt-10"
+      className="relative mx-auto flex min-h-[calc(100dvh-96px)] max-w-[1280px] flex-col items-center justify-center px-4 pt-6 pb-12 sm:px-8 sm:pt-10"
     >
       {/* Horizon sky opening glow */}
       <div
@@ -35,7 +35,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartDay }) => {
         {/* Hero Headline — overlaps the top of the arch */}
         <div className="relative z-20 text-center">
           <h1
-            className="text-balance font-black leading-[1.08] text-[var(--ink)]"
+            className="arabic-display text-balance font-black leading-[1.08] text-[var(--ink)]"
             style={{ fontSize: 'var(--text-hero)' }}
           >
             <span
@@ -129,19 +129,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartDay }) => {
           </button>
         </div>
       </div>
-
-      {/* Gentle scroll cue */}
-      <a
-        href="#rooms"
-        onClick={(e) => {
-          e.preventDefault();
-          onStartDay();
-        }}
-        className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-soft)] transition-opacity hover:opacity-80"
-      >
-        <ArrowDown className="h-4 w-4 animate-bounce stroke-[1.75]" aria-hidden="true" />
-        <span>{scrollHint}</span>
-      </a>
     </section>
   );
 };

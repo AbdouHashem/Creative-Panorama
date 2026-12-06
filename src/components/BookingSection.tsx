@@ -182,7 +182,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 <p className="text-xs font-medium text-[var(--ink-soft)]">
                   بطاقة رحلتك إلى قارون
                 </p>
-                <h3 className="mt-1 text-2xl font-bold text-[var(--navy)]">
+                <h3 className="arabic-display mt-1 text-2xl font-bold text-[var(--navy)]">
                   نيو بانوراما ريزورت
                 </h3>
               </div>
@@ -425,7 +425,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   {/* Mock Available Rooms Panel clearly labelled */}
                   <div className="border-t border-[var(--navy)]/10 pt-4">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-[var(--navy)]">
+                      <h4 className="arabic-display text-sm font-bold text-[var(--navy)]">
                         {contentAr.booking.mockRoomsTitle}
                       </h4>
                       <span className="text-xs text-[var(--ink-soft)]">

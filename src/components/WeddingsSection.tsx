@@ -150,7 +150,7 @@ export const WeddingsSection: React.FC<WeddingsSectionProps> = ({
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F1B45]/95 via-[#0F1B45]/60 to-transparent p-6 pt-16 text-white">
                     <div className="flex flex-wrap items-end justify-between gap-3">
                       <div>
-                        <h3 className="text-2xl font-bold sm:text-3xl">{hall.name}</h3>
+                        <h3 className="arabic-display text-2xl font-bold sm:text-3xl">{hall.name}</h3>
                         {isActive && (
                           <p className="mt-1 max-w-[42ch] text-sm text-white/90">
                             {hall.subtitle}

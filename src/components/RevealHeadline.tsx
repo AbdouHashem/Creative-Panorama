@@ -59,7 +59,8 @@ export const RevealHeadline: React.FC<RevealHeadlineProps> = ({
   return (
     <Tag
       ref={ref}
-      className={`text-balance leading-[1.15] font-extrabold ${className}`}
+      className={`arabic-display text-balance leading-[1.15] font-extrabold ${className}`}
+      style={{ fontSize: 'var(--text-section)' }}
     >
       {words.map((word, index) => {
         const cleanWord = word.replace(/[،.]/g, '');
