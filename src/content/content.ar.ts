@@ -11,7 +11,8 @@ export interface ResortPhoto {
 }
 
 export const ASSETS = {
-  heroDomes: '/assets/aistudio/hero-domes_1938b737.jpg',
+  logoIcon: '/assets/aistudio/image_2e481e5d.png',
+  heroDomes: '/assets/aistudio/Mediterranean_Resort_at_Golden_Hour_3e3e05ae.png',
   room1: '/assets/aistudio/room-1_4723014e.jpg',
   room2: '/assets/aistudio/room-2_af5d48d1.jpg',
   room3: '/assets/aistudio/room-3_fedfcd29.jpg',
@@ -20,6 +21,9 @@ export const ASSETS = {
   breakfast2: '/assets/aistudio/breakfast-balcony-2_fecb6665.jpg',
   poolWide: '/assets/aistudio/pool-wide_0ff33193.jpg',
   lakeBoats: '/assets/aistudio/lake-boats_76f4ffd0.jpg',
+  qarunLakeAfternoon: '/src/assets/images/qarun_lake_afternoon_1796691962502.jpg',
+  qarunWoodenBoat: '/src/assets/images/qarun_wooden_boat_1796691963354.jpg',
+  islandTeaSpread: '/src/assets/images/island_tea_spread_1796691963192.jpg',
   islandCamp: '/assets/aistudio/island-camp_1da64b2b.jpg',
   islandBoyTent: '/assets/aistudio/island-boy-tent_0605ff0d.jpg',
   islandSandboarding: '/assets/aistudio/island-sandboarding_c2fb6e7f.jpg',
@@ -30,6 +34,9 @@ export const ASSETS = {
   hallLakeKosha: '/assets/aistudio/hall-lake-kosha_d943a2de.jpg',
   terraceLake: '/assets/aistudio/terrace-lake_52c2613d.jpg',
   eveningAerial: '/assets/aistudio/evening-aerial_0ff33193.jpg',
+  eventTanoura: '/assets/aistudio/image_ef4f083d.png',
+  eventMawlawiya: '/assets/aistudio/image_0851fa1e.png',
+  eventInshad: '/assets/aistudio/image_787f7c45.png',
   family1: '/assets/aistudio/family-1_bf7672ef.jpg',
 } as const;
 
@@ -50,34 +57,29 @@ export const contentAr = {
 
   hero: {
     moment: 'الفجر',
-    headlineParts: {
-      before: 'الصبح في',
-      highlight: 'قارون',
-      after: '، غير.',
-    },
-    sub: 'قباب زرقا، وبحيرة هادية، ويوم لسه ما بدأش.',
-    cta: 'ابدأ يومك',
-    scrollHint: 'اسحب لتحت وكمل اليوم',
+    lines: ['إجازتك', 'على', 'مزاجك'],
+    discoverLabel: 'اكتشف',
+    cta: 'احجز الآن',
     image: {
       id: 'hero-domes',
       src: ASSETS.heroDomes,
-      alt: 'مباني نيو بانوراما ريزورت البيضاء ذات القباب الزرقاء وحمام السباحة في ضوء الصباح',
-      objectPosition: '50% 82%',
+      alt: 'منتجع نيو بانوراما ريزورت وقت شروق الشمس مع القباب الزرقاء وحمام السباحة المطل على البحيرة',
+      objectPosition: '50% 55%',
     },
   },
 
   rooms: {
     moment: 'الصبح',
-    headline: 'اصحى على بلكونة.',
-    highlightWord: 'بلكونة',
-    text: 'غرفة بقوس وحيطة تركواز وباب بيفتح على الإطلالة. الفطار مش مستعجل، والعيال لسه نايمين.',
+    headline: 'صباحك يبدأ من البلكونة',
+    highlightWord: 'البلكونة',
+    text: 'وحيطان بلون البحر، وباب يودّيك على إطلالة تردّ الروح. ابدأ يومك براحتك، وخلي الفطار على مهلك.. هنا مفيش حاجة مستعجلة.',
     cta: 'شوف الغرف',
     cards: [
       {
         id: 'room-1',
         src: ASSETS.room1,
         alt: 'غرفة بسرير مزدوج تحت قوس أبيض وحيطة تركواز في نيو بانوراما ريزورت',
-        caption: 'سرير رئيسي تحت القوس التركواز',
+        caption: 'غرفة مجهزة عشان راحتك',
         objectPosition: '50% 62%',
       },
       {
@@ -134,8 +136,8 @@ export const contentAr = {
 
   water: {
     moment: 'الضهر',
-    headline: 'الضهر.. على الماية.',
-    highlightWord: 'الماية',
+    headline: 'الضهر على ال pool',
+    highlightWord: 'pool',
     text: 'حمامين سباحة مفتوحين طول السنة، ومكان مخصوص للأطفال يلعبوا فيه براحتهم، وانت قاعد مرتاح بتتفرج.',
     cta: 'شوف المرافق',
     chips: [
@@ -177,6 +179,20 @@ export const contentAr = {
     confirmedBadge: 'مؤكد من العميل: رحلة مركب للجزيرة تشمل التخييم والأكل والشاي',
     todoNote: 'TODO – تفاصيل الأنشطة الإضافية والمواعيد والأسعار ومدة الرحلة تُؤكَّد من العميل',
     scrollPrompt: 'حرّك التمرير لمتابعة رحلة المركب نحو الجزيرة',
+    journeyScenes: {
+      lake: {
+        src: ASSETS.qarunLakeAfternoon,
+        alt: 'بحيرة قارون وقت العصر مع كثبان الجزيرة الذهبية في الأفق',
+      },
+      boat: {
+        src: ASSETS.qarunWoodenBoat,
+        alt: 'مركب خشبي أزرق وأبيض بمظلة يعبر مياه بحيرة قارون وقت العصر',
+      },
+      tea: {
+        src: ASSETS.islandTeaSpread,
+        alt: 'كوباية شاي بالنعناع ساخنة مع صينية فطير وتمر على رمل الجزيرة أمام الخيمة البدوية',
+      },
+    },
     boatPhoto: {
       id: 'lake-boats',
       src: ASSETS.lakeBoats,
@@ -212,13 +228,6 @@ export const contentAr = {
         caption: 'لعب على الرمل وقت العصر',
         objectPosition: '50% 62%',
       },
-      {
-        id: 'lake-sunset-todo',
-        alt: 'صورة غروب على البحيرة — مفقودة حالياً',
-        caption: 'غروب على البحيرة',
-        isPlaceholder: true,
-        placeholderLabel: 'TODO — صورة غروب على البحيرة (lake-sunset)',
-      },
     ] as ResortPhoto[],
   },
 
@@ -228,7 +237,7 @@ export const contentAr = {
     highlightWord: 'الفرحة',
     text: 'تلات قاعات: شذى، وقاعة على حمام السباحة، وقاعة على البحيرة. ولكل فرحة قاعتها.',
     cta: 'اطلب عرض سعر',
-    provisionalNote: 'توزيع الصور على القاعات مبدئي ويُؤكَّد مع العميل',
+    provisionalNote: 'توزيع باقي الصور على القاعات مبدئي ويُؤكَّد مع العميل',
     halls: [
       {
         id: 'shatha',
@@ -252,20 +261,20 @@ export const contentAr = {
       {
         id: 'pool-hall',
         name: 'قاعة حمام السباحة',
-        subtitle: 'قاعة احتفالات مطلة على حمام السباحة',
+        subtitle: 'كوشة وقوس أبيض مزين بالورود في قاعة حمام السباحة',
         capacity: 'السعة: TODO – تُؤكَّد من العميل',
         lightMode: 'pool-glow' as const,
         primaryImage: {
-          id: 'hall-pool-todo',
-          alt: 'قاعة حمام السباحة — بانتظار الصور من العميل',
-          isPlaceholder: true,
-          placeholderLabel: 'TODO — صور قاعة حمام السباحة (hall-pool-*)',
+          id: 'hall-pool-kosha',
+          src: ASSETS.hallLakeKosha,
+          alt: 'كوشة وقوس أبيض مزين بالورود في قاعة حمام السباحة في نيو بانوراما ريزورت',
+          objectPosition: '50% 62%',
         },
       },
       {
         id: 'lake-hall',
         name: 'قاعة البحيرة',
-        subtitle: 'مساحة مفتوحة على بحيرة قارون بمسرح تراس وخلفية قوس',
+        subtitle: 'مساحة مفتوحة على بحيرة قارون بمسرح تراس وإطلالة مباشرة على المياه',
         capacity: 'السعة: TODO – تُؤكَّد من العميل',
         lightMode: 'stage-lights' as const,
         primaryImage: {
@@ -273,12 +282,6 @@ export const contentAr = {
           src: ASSETS.hallLakeDusk,
           alt: 'قاعة أفراح مفتوحة على بحيرة قارون وقت الغروب مع مسرح وكراسي حمراء',
           objectPosition: '50% 64%',
-        },
-        secondaryImage: {
-          id: 'hall-lake-kosha',
-          src: ASSETS.hallLakeKosha,
-          alt: 'كوشة وقوس أبيض مزين بالورود أمام بحيرة قارون',
-          objectPosition: '50% 62%',
         },
       },
     ],
@@ -298,27 +301,42 @@ export const contentAr = {
     cards: [
       {
         id: 'event-1',
-        title: 'فعالية قادمة (١) — TODO',
-        date: 'التاريخ: TODO – محتوى من العميل',
+        title: 'عروض التنورة',
+        description: 'عروض تنورة تقليدية بألوانها المبهجة وسط الفوانيس وإطلالة بحيرة قارون.',
         shortHint: 'اضغط للتفاصيل',
-        details: 'تفاصيل الفعالية والبرنامج تُضاف فور استلام المحتوى من إدارة المنتجع.',
-        slotLabel: 'TODO — event-1',
+        scheduleNote: 'المواعيد تُؤكَّد عبر الاستقبال أو واتساب',
+        image: {
+          id: 'event-tanoura',
+          src: ASSETS.eventTanoura,
+          alt: 'عروض تنورة تقليدية بألوانها المبهجة وسط الفوانيس وإطلالة بحيرة قارون',
+          objectPosition: '50% 68%',
+        },
       },
       {
         id: 'event-2',
-        title: 'فعالية قادمة (٢) — TODO',
-        date: 'التاريخ: TODO – محتوى من العميل',
+        title: 'ليالي المولوية',
+        description: 'سهرة مولوية هادية في الهواء الطلق على إطلالة البحيرة وإضاءة الفوانيس.',
         shortHint: 'اضغط للتفاصيل',
-        details: 'أمسية عائلية مفتوحة على ضفاف بحيرة قارون — البرنامج يُحدَّد مع العميل.',
-        slotLabel: 'TODO — event-2',
+        scheduleNote: 'المواعيد تُؤكَّد عبر الاستقبال أو واتساب',
+        image: {
+          id: 'event-mawlawiya',
+          src: ASSETS.eventMawlawiya,
+          alt: 'سهرة مولوية هادية في الهواء الطلق على إطلالة البحيرة وإضاءة الفوانيس',
+          objectPosition: '50% 68%',
+        },
       },
       {
         id: 'event-3',
-        title: 'فعالية قادمة (٣) — TODO',
-        date: 'التاريخ: TODO – محتوى من العميل',
+        title: 'إنشاد ديني',
+        description: 'أمسيات إنشاد ديني في جلسة عربية هادية على شاطئ بحيرة قارون.',
         shortHint: 'اضغط للتفاصيل',
-        details: 'فعالية نهاية الأسبوع أو رحلة جماعية — بانتظار المواعيد الرسمية.',
-        slotLabel: 'TODO — event-3',
+        scheduleNote: 'المواعيد تُؤكَّد عبر الاستقبال أو واتساب',
+        image: {
+          id: 'event-inshad',
+          src: ASSETS.eventInshad,
+          alt: 'أمسيات إنشاد ديني في جلسة عربية هادية على شاطئ بحيرة قارون',
+          objectPosition: '50% 68%',
+        },
       },
     ],
   },

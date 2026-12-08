@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { contentAr } from '../content/content.ar';
-import { ArchPhotoFrame } from './ArchPhotoFrame';
 
 interface HeroSectionProps {
   onStartDay: () => void;
@@ -15,119 +14,83 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartDay }) => {
     return () => window.cancelAnimationFrame(raf);
   }, []);
 
-  const { headlineParts, sub, cta, image } = contentAr.hero;
+  const { lines, discoverLabel, image } = contentAr.hero;
 
   return (
     <section
       id="hero"
-      className="relative mx-auto flex min-h-[calc(100dvh-96px)] max-w-[1280px] flex-col items-center justify-center px-4 pt-6 pb-12 sm:px-8 sm:pt-10"
+      className="relative isolate -mt-[82px] flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden px-4 pt-28 pb-8 sm:px-8"
     >
-      {/* Horizon sky opening glow */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-12 -z-10 mx-auto h-[360px] max-w-3xl rounded-full bg-white/40 blur-3xl transition-all duration-[1300ms] ease-[var(--ease-entrance)] ${
-          entered ? 'scale-100 opacity-70' : 'scale-75 opacity-0'
-        }`}
-      />
+      {/* Full-bleed Golden Hour Resort Background (horizontally mirrored so domes sit left & sky opens right) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <img
+          src={image.src}
+          alt={image.alt}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          referrerPolicy="no-referrer"
+          style={{
+            objectPosition: image.objectPosition || '50% 55%',
+            transform: entered ? 'scaleX(-1) scaleY(1)' : 'scaleX(-1.04) scaleY(1.04)',
+          }}
+          className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-entrance)]"
+        />
 
-      {/* Main overlapping composition: headline overlaps the arch dome photo */}
-      <div className="relative flex w-full flex-col items-center">
-        {/* Hero Headline — overlaps the top of the arch */}
-        <div className="relative z-20 text-center">
-          <h1
-            className="arabic-display text-balance font-black leading-[1.08] text-[var(--ink)]"
-            style={{ fontSize: 'var(--text-hero)' }}
-          >
-            <span
-              className={`inline-block transition-all duration-700 ease-[var(--ease-entrance)] ${
-                entered ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-              }`}
-            >
-              {headlineParts.before}
-            </span>{' '}
-            <span
-              className={`inline-block transition-all duration-700 delay-150 ease-[var(--ease-entrance)] ${
-                entered ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-              }`}
-            >
-              <span
-                className={`highlight-wave text-[1.12em] ${
-                  entered ? 'is-revealed' : ''
-                }`}
-              >
-                <svg
-                  viewBox="0 0 320 120"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="highlight-wave-svg"
-                >
-                  <path
-                    d="M12,24 C48,6 84,38 124,20 C164,2 204,36 244,18 C276,4 300,14 312,28 C318,48 318,76 310,94 C284,114 248,88 208,104 C168,120 128,88 88,104 C52,118 22,108 10,92 C2,72 2,42 12,24 Z"
-                    fill="var(--dome-blue)"
-                  />
-                  <path
-                    d="M18,30 C54,14 90,42 130,25 C170,8 210,40 250,23 C276,12 296,19 306,30"
-                    fill="none"
-                    stroke="rgba(207, 227, 247, 0.35)"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                {headlineParts.highlight}
-              </span>
-            </span>
-            <span
-              className={`inline-block transition-all duration-700 delay-300 ease-[var(--ease-entrance)] ${
-                entered ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-              }`}
-            >
-              {headlineParts.after}
-            </span>
-          </h1>
-        </div>
-
-        {/* Arch-masked dome photography rising into the arch */}
-        <div className="relative z-10 -mt-5 w-full max-w-[780px] sm:-mt-9 md:-mt-12">
-          <div
-            className={`transition-all duration-[1100ms] ease-[var(--ease-entrance)] ${
-              entered ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-            }`}
-          >
-            <ArchPhotoFrame
-              photo={image}
-              priority
-              isOpen={entered}
-              className="aspect-[10/9] w-full sm:aspect-[16/12]"
-              imgClassName="scale-[1.28] origin-[50%_88%]"
-            />
-          </div>
-        </div>
-
-        {/* Subheadline & Primary CTA */}
+        {/* Subtle right-side & bottom contrast scrim keeping sky & domes bright */}
         <div
-          className={`relative z-20 mt-8 flex max-w-[54ch] flex-col items-center gap-6 text-center transition-all duration-700 delay-300 ease-[var(--ease-entrance)] ${
-            entered ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-          }`}
-        >
-          <p
-            className="font-medium leading-[1.6] text-[var(--ink)]"
-            style={{ fontSize: 'var(--text-sub)' }}
-          >
-            {sub}
-          </p>
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-l from-[#0F1B45]/45 via-[#0F1B45]/15 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0F1B45]/45 via-transparent to-transparent"
+        />
+      </div>
 
-          <button
-            type="button"
-            onClick={onStartDay}
-            className="group inline-flex h-[56px] items-center gap-3 rounded-full bg-[var(--dome-blue)] px-8 text-base font-medium text-white shadow-[var(--shadow-blue)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--navy)]"
+      {/* Spacer for vertical balance below floating navbar */}
+      <div className="h-4" aria-hidden="true" />
+
+      {/* Right-aligned Stacked 3-Line Arabic Display Headline */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-start">
+        <h1
+          className="arabic-display flex flex-col items-start text-start font-bold leading-[1.06] text-white drop-shadow-[0_6px_24px_rgba(15,27,69,0.34)]"
+          style={{ fontSize: 'clamp(58px, 8.5vw, 132px)' }}
+        >
+          {lines.map((line, index) => (
+            <span
+              key={line}
+              style={{ transitionDelay: `${index * 130}ms` }}
+              className={`block transition-all duration-700 ease-[var(--ease-entrance)] ${
+                entered ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+              }`}
+            >
+              {line}
+            </span>
+          ))}
+        </h1>
+      </div>
+
+      {/* Bottom-center Mouse + Discover ("اكتشف") Scroll Indicator */}
+      <div className="relative z-10 flex justify-center pt-6">
+        <button
+          type="button"
+          onClick={onStartDay}
+          className="group inline-flex flex-col items-center gap-1.5 text-white drop-shadow-[0_2px_10px_rgba(15,27,69,0.5)] transition-opacity hover:opacity-85"
+        >
+          {/* Minimal Mouse Pill Icon */}
+          <span
+            aria-hidden="true"
+            className="flex h-[32px] w-[20px] items-start justify-center rounded-full border-[1.75px] border-white/95 pt-1.5"
           >
-            <span>{cta}</span>
-            <ArrowLeft
-              className="h-5 w-5 stroke-[1.75] transition-transform duration-200 group-hover:-translate-x-1"
-              aria-hidden="true"
-            />
-          </button>
-        </div>
+            <span className="h-2 w-[2px] rounded-full bg-white" />
+          </span>
+          <span className="text-sm font-medium">{discoverLabel}</span>
+          <ChevronDown
+            className="-mt-1 h-4 w-4 stroke-[1.75] transition-transform duration-200 group-hover:translate-y-0.5"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </section>
   );

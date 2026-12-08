@@ -2,20 +2,52 @@ import React from 'react';
 
 interface ResortLogoProps {
   variant?: 'blue' | 'white';
+  iconOnly?: boolean;
   className?: string;
 }
 
 /**
  * Logo asset slot (logo-blue.svg / logo-white.svg placeholder).
- * Renders the circular crescent-P emblem + serif wordmark as a vector asset,
+ * Renders the circular crescent-P emblem (+ optional serif wordmark) as a vector asset,
  * never retyped as HTML text, ready to be swapped with the final client SVG file.
  */
 export const ResortLogo: React.FC<ResortLogoProps> = ({
   variant = 'blue',
+  iconOnly = false,
   className = 'h-12 w-auto',
 }) => {
   const fill = variant === 'white' ? '#FFFFFF' : '#1B2B66';
   const stroke = variant === 'white' ? '#FFFFFF' : '#1B2B66';
+  const cutoutStroke = variant === 'white' ? '#1B2B66' : '#FFFFFF';
+
+  if (iconOnly) {
+    return (
+      <svg
+        viewBox="88 2 44 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        role="img"
+        aria-label="New Panorama Resort"
+        data-asset-slot={variant === 'white' ? 'logo-icon-white.svg' : 'logo-icon-blue.svg'}
+      >
+        <circle cx="110" cy="24" r="19" fill={fill} />
+        <path
+          d="M104 12 C117 12, 124 21, 117 29 C112 34, 103 33, 100 28"
+          stroke={cutoutStroke}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M101 8 L96 40"
+          stroke={cutoutStroke}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
 
   return (
     <svg
@@ -31,14 +63,14 @@ export const ResortLogo: React.FC<ResortLogoProps> = ({
       <circle cx="110" cy="24" r="18" fill={fill} />
       <path
         d="M104 12 C117 12, 124 21, 117 29 C112 34, 103 33, 100 28"
-        stroke={variant === 'white' ? '#1B2B66' : '#FFFFFF'}
+        stroke={cutoutStroke}
         strokeWidth="3.2"
         strokeLinecap="round"
         fill="none"
       />
       <path
         d="M101 8 L96 40"
-        stroke={variant === 'white' ? '#1B2B66' : '#FFFFFF'}
+        stroke={cutoutStroke}
         strokeWidth="3.2"
         strokeLinecap="round"
       />

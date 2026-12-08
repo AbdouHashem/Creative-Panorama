@@ -174,9 +174,11 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="ticket-perforated relative flex h-full flex-col justify-between rounded-[24px] bg-white/92 p-6 text-[var(--navy)] shadow-[var(--shadow-blue)] sm:p-9"
+            className="relative flex h-full flex-col text-[var(--navy)] drop-shadow-[0_18px_38px_rgba(27,43,102,0.14)]"
           >
-            {/* Ticket Top Header */}
+            {/* Ticket Top Body */}
+            <div className="flex-1 rounded-t-[24px] bg-white px-6 pt-6 pb-6 sm:px-9 sm:pt-9">
+              {/* Ticket Top Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6">
               <div>
                 <p className="text-xs font-medium text-[var(--ink-soft)]">
@@ -382,9 +384,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 </div>
               </div>
             </div>
+            </div>
 
-            {/* Perforated Boarding-Pass Divider & Submit Action */}
-            <div className="ticket-divider mt-8 pt-7">
+            {/* Perforated Boarding-Pass Seam with Centered Edge Cutouts */}
+            <div
+              aria-hidden="true"
+              className="ticket-seam relative -my-px flex h-[28px] w-full items-center px-6 sm:px-9"
+            >
+              <div className="w-full border-t-2 border-dashed border-[#1B2B66]/20" />
+            </div>
+
+            {/* Ticket Bottom Stub & Submit Action */}
+            <div className="rounded-b-[24px] bg-white px-6 pt-5 pb-6 sm:px-9 sm:pb-9">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <button
                   type="submit"

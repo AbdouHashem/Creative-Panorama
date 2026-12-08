@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeft, RotateCw, CalendarDays } from 'lucide-react';
+import { ArrowLeft, RotateCw } from 'lucide-react';
 import { contentAr } from '../content/content.ar';
+import { ArchPhotoFrame } from './ArchPhotoFrame';
 import { RevealHeadline } from './RevealHeadline';
 
 export const EventsSection: React.FC = () => {
@@ -17,12 +18,12 @@ export const EventsSection: React.FC = () => {
   return (
     <section
       id="events"
-      className="relative mx-auto max-w-[1280px] overflow-hidden px-4 py-[clamp(80px,11vw,176px)] sm:px-8"
+      className="relative isolate mx-auto max-w-[1280px] overflow-hidden px-4 py-[clamp(80px,11vw,176px)] sm:px-8"
     >
       {/* Evening aerial backdrop blended gently behind the evening sky */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 top-12 bottom-12 -z-10 overflow-hidden rounded-[36px] opacity-20"
+        className="pointer-events-none absolute inset-x-4 top-12 bottom-12 z-0 overflow-hidden rounded-[36px] opacity-20"
       >
         <img
           src={contentAr.events.backdrop.src}
@@ -35,7 +36,7 @@ export const EventsSection: React.FC = () => {
       </div>
 
       {/* Header */}
-      <div className="mb-12 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="relative z-10 mb-12 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div className="max-w-[54ch] space-y-5">
           <p className="text-sm font-medium text-[var(--ink-soft)]">
             {contentAr.events.moment}
@@ -64,11 +65,11 @@ export const EventsSection: React.FC = () => {
       </div>
 
       {/* 3 Interactive Flip Event Cards */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="relative z-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {contentAr.events.cards.map((ev) => {
           const isFlipped = Boolean(flippedIds[ev.id]);
           return (
-            <div key={ev.id} className="flip-perspective h-[360px]">
+            <div key={ev.id} className="flip-perspective h-[440px]">
               <button
                 type="button"
                 data-flipped={isFlipped}
@@ -78,24 +79,19 @@ export const EventsSection: React.FC = () => {
               >
                 <div className="flip-inner">
                   {/* Front Face */}
-                  <div className="flip-face flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/20 bg-gradient-to-b from-[#28429A]/90 to-[#0F1B45]/95 p-6 text-white shadow-[var(--shadow-blue)]">
-                    {/* Arch Placeholder Image Slot */}
-                    <div
-                      className="arch-frame flex h-44 w-full flex-col items-center justify-center border border-white/15 px-4 text-center"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(127, 184, 238, 0.22) 0%, rgba(27, 43, 102, 0.65) 100%)',
-                      }}
-                    >
-                      <CalendarDays className="mb-2 h-7 w-7 stroke-[1.75] text-[var(--sun)]" aria-hidden="true" />
-                      <span className="text-xs font-medium text-white/85">
-                        {ev.slotLabel}
-                      </span>
-                    </div>
+                  <div className="flip-face flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/20 bg-gradient-to-b from-[#28429A]/90 to-[#0F1B45]/95 p-5 text-white shadow-[var(--shadow-blue)]">
+                    {/* Arch-framed Event Photography */}
+                    <ArchPhotoFrame
+                      photo={ev.image}
+                      className="h-56 w-full border border-white/15 shadow-none"
+                      imgClassName="scale-[1.24] origin-[50%_72%]"
+                    />
 
-                    <div className="mt-4 space-y-1.5">
+                    <div className="mt-4 space-y-2">
                       <h3 className="arabic-display text-xl font-bold">{ev.title}</h3>
-                      <p className="text-sm text-white/75">{ev.date}</p>
+                      <p className="line-clamp-2 text-sm leading-[1.65] text-white/85">
+                        {ev.description}
+                      </p>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between text-xs text-white/70">
@@ -107,9 +103,11 @@ export const EventsSection: React.FC = () => {
                   {/* Back Face */}
                   <div className="flip-face flip-face-back flex flex-col justify-between rounded-[24px] border border-white/30 bg-[#1B2B66] p-7 text-white shadow-[var(--shadow-blue)]">
                     <div className="space-y-4">
-                      <p className="text-xs font-medium text-[var(--sun)]">{ev.date}</p>
+                      <p className="text-xs font-medium text-[var(--sun)]">
+                        {ev.scheduleNote}
+                      </p>
                       <h3 className="arabic-display text-2xl font-bold">{ev.title}</h3>
-                      <p className="leading-[1.75] text-white/90">{ev.details}</p>
+                      <p className="leading-[1.8] text-white/90">{ev.description}</p>
                     </div>
 
                     <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xs text-white/75">

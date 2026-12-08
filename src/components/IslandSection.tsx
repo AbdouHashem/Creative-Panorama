@@ -4,17 +4,20 @@ import { contentAr } from '../content/content.ar';
 import { ArchPhotoFrame } from './ArchPhotoFrame';
 import { RevealHeadline } from './RevealHeadline';
 
+type JourneyStage = 0 | 1 | 2;
+
 export const IslandSection: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const [boatProgress, setBoatProgress] = useState(0);
+  const [manualStage, setManualStage] = useState<JourneyStage | null>(null);
   const [galleryInView, setGalleryInView] = useState(false);
 
   // Scroll-linked boat trip progress inside the sticky track
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      setBoatProgress(0.82);
+      setBoatProgress(0.85);
       return;
     }
 
@@ -29,6 +32,9 @@ export const IslandSection: React.FC = () => {
       const raw = -rect.top / scrollable;
       const clamped = Math.max(0, Math.min(1, raw));
       setBoatProgress(clamped);
+      if (clamped > 0.04 && clamped < 0.96) {
+        setManualStage(null);
+      }
     };
 
     const onScroll = () => {
@@ -64,12 +70,29 @@ export const IslandSection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Boat moves from right (+34%) to left (-34%) in RTL as scroll progresses
-  const boatX = 32 - boatProgress * 64;
-  // Subtle ±6% parallax on background dunes and ±8% on foreground waves
-  const bgParallaxX = (boatProgress - 0.5) * 8;
-  const fgParallaxX = (0.5 - boatProgress) * 12;
-  const landed = boatProgress > 0.72;
+  const effectiveProgress =
+    manualStage === 0
+      ? 0.15
+      : manualStage === 1
+        ? 0.5
+        : manualStage === 2
+          ? 0.92
+          : boatProgress;
+
+  const activeStage: JourneyStage =
+    effectiveProgress < 0.34 ? 0 : effectiveProgress < 0.68 ? 1 : 2;
+
+  const boatOffsetX = (0.5 - effectiveProgress) * 18;
+  const lakePanX = (effectiveProgress - 0.5) * 6;
+  const landed = effectiveProgress >= 0.68;
+
+  const { journeyScenes } = contentAr.island;
+
+  const stages: { id: JourneyStage; label: string }[] = [
+    { id: 0, label: '١. على الشاطئ' },
+    { id: 1, label: '٢. عبور قارون' },
+    { id: 2, label: '٣. الشاي على الجزيرة' },
+  ];
 
   return (
     <section
@@ -107,176 +130,146 @@ export const IslandSection: React.FC = () => {
         </button>
       </div>
 
-      {/* Pinned Boat Crossing Sequence (native scroll sticky track) */}
-      <div
-        ref={trackRef}
-        className="relative mb-16 md:min-h-[155vh]"
-      >
-        <div className="sticky top-24 overflow-hidden rounded-[24px] border border-white/50 bg-white/35 p-5 shadow-[var(--shadow-blue)] backdrop-blur-sm sm:p-8">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--ink-soft)]">
-            <span className="inline-flex items-center gap-2 font-medium text-[var(--navy)]">
-              <Compass className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
+      {/* Pinned Photographic Crossing & Island Arrival Sequence */}
+      <div ref={trackRef} className="relative mb-16 md:min-h-[160vh]">
+        <div className="sticky top-24 overflow-hidden rounded-[24px] border border-white/50 bg-white/45 p-5 shadow-[var(--shadow-blue)] backdrop-blur-md sm:p-8">
+          {/* Top Stage Header & Interactive Step Controls */}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--navy)]">
+              <Compass className="h-4 w-4 stroke-[1.75] text-[var(--dome-blue)]" aria-hidden="true" />
               <span>{contentAr.island.scrollPrompt}</span>
             </span>
-            <span className="tabular-nums text-xs font-medium text-[var(--navy)]/75">
-              {landed ? 'وصلنا الجزيرة' : 'في الطريق عبر قارون'}
-            </span>
+
+            <div role="tablist" aria-label="مراحل رحلة الجزيرة" className="flex flex-wrap gap-1.5">
+              {stages.map((st) => {
+                const isCurrent = activeStage === st.id;
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    onClick={() => setManualStage(st.id)}
+                    className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                      isCurrent
+                        ? 'bg-[var(--navy)] text-white'
+                        : 'bg-white/70 text-[var(--navy)] hover:bg-white'
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Lake & Island Illustrated Stage */}
-          <div className="relative h-[300px] w-full overflow-hidden rounded-t-[180px] rounded-b-[18px] bg-gradient-to-b from-[#DCECFB] via-[#9DCBEE] to-[#2F7CC0] sm:h-[360px]">
-            {/* Sun */}
-            <div
-              aria-hidden="true"
-              className="absolute top-8 start-10 h-16 w-16 rounded-full bg-[var(--sun)]/85 blur-[1px] transition-transform duration-300"
+          {/* Cinematic Arch Stage */}
+          <div className="relative h-[340px] w-full overflow-hidden rounded-t-[200px] rounded-b-[18px] bg-[var(--navy)] shadow-[var(--shadow-blue)] sm:h-[440px]">
+            {/* Layer 1: Wide Lake Qarun Afternoon Panorama */}
+            <img
+              src={journeyScenes.lake.src}
+              alt={journeyScenes.lake.alt}
+              loading="lazy"
+              referrerPolicy="no-referrer"
               style={{
-                transform: `translateY(${boatProgress * 34}px)`,
+                transform: `scale(1.08) translate3d(${lakePanX}%, 0, 0)`,
+                opacity: landed ? 0.25 : 1,
               }}
+              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
             />
 
-            {/* Background Horizon & Sand Dunes (±6% parallax) */}
-            <svg
-              viewBox="0 0 1200 180"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-[38%] h-28 w-[112%] -ms-[6%]"
-              style={{ transform: `translate3d(${bgParallaxX}%, 0, 0)` }}
-            >
-              <path
-                d="M0,180 L0,110 Q160,65 340,108 T700,98 T1020,76 L1200,95 L1200,180 Z"
-                fill="#E9D9BD"
-                opacity="0.72"
-              />
-            </svg>
-
-            {/* Right Shore (Departure Point) */}
+            {/* Layer 2: Boat Crossing Card Gliding Right-to-Left */}
             <div
-              aria-hidden="true"
-              className="absolute end-0 bottom-0 h-[44%] w-[24%] rounded-tl-[80px] bg-gradient-to-t from-[#D8C29B] to-[#E9D9BD]"
-            />
-
-            {/* Left Shore (Island Camp Destination + Bedouin Tent + Tea Glass with Steam) */}
-            <div
-              aria-hidden="true"
-              className="absolute start-0 bottom-0 flex h-[54%] w-[44%] items-end justify-start rounded-tr-[110px] bg-gradient-to-t from-[#D6BD94] to-[#EFE2C9] p-4 sm:w-[36%] sm:p-6"
+              style={{
+                transform: `translate3d(${boatOffsetX}%, 0, 0) scale(${
+                  activeStage === 1 ? 1 : 0.94
+                })`,
+                opacity: landed ? 0 : activeStage === 1 ? 1 : 0.88,
+              }}
+              className="absolute inset-4 flex items-center justify-center transition-all duration-700 ease-[var(--ease-entrance)] sm:inset-8"
             >
-              <div
-                className={`flex items-end gap-4 transition-all duration-700 ease-[var(--ease-entrance)] ${
-                  landed ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-75'
-                }`}
-              >
-                {/* Bedouin Tent SVG */}
-                <svg
-                  viewBox="0 0 120 84"
-                  className="h-16 w-24 shrink-0 sm:h-20 sm:w-28"
-                  aria-hidden="true"
-                >
-                  <polygon points="10,76 60,12 110,76" fill="#C8352B" />
-                  <polygon points="34,76 60,12 86,76" fill="#E9D9BD" opacity="0.92" />
-                  <polygon points="52,76 60,42 68,76" fill="#1B2B66" opacity="0.85" />
-                  <line x1="60" y1="6" x2="60" y2="76" stroke="#1B2B66" strokeWidth="2" />
-                </svg>
-
-                {/* Glass of Tea with gentle Steam + Food Spread */}
-                <div className="flex items-end gap-2">
-                  <svg
-                    viewBox="0 0 48 64"
-                    className="h-14 w-10 shrink-0"
-                    aria-hidden="true"
-                  >
-                    {/* Rising Steam */}
-                    <path
-                      d="M17,22 C14,16 20,12 17,6"
-                      fill="none"
-                      stroke="#FFFFFF"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      className="tea-steam-path"
-                    />
-                    <path
-                      d="M24,20 C27,14 21,10 24,4"
-                      fill="none"
-                      stroke="#FFFFFF"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      className="tea-steam-path"
-                    />
-                    <path
-                      d="M31,22 C28,16 34,12 31,6"
-                      fill="none"
-                      stroke="#FFFFFF"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      className="tea-steam-path"
-                    />
-                    {/* Tea Glass */}
-                    <polygon points="13,26 35,26 32,56 16,56" fill="rgba(255,255,255,0.6)" stroke="#1B2B66" strokeWidth="1.8" />
-                    <polygon points="15,34 33,34 31,54 17,54" fill="#9E3B1B" />
-                  </svg>
-                  {/* Food plate */}
-                  <svg viewBox="0 0 56 24" className="hidden h-6 w-14 sm:block" aria-hidden="true">
-                    <ellipse cx="28" cy="17" rx="24" ry="5" fill="#FFFFFF" stroke="#1B2B66" strokeWidth="1.5" />
-                    <circle cx="21" cy="13" r="4" fill="#F2B632" />
-                    <circle cx="30" cy="12" r="4.5" fill="#C8352B" />
-                    <circle cx="37" cy="14" r="3.5" fill="#1FA6A3" />
-                  </svg>
+              <div className="arch-frame relative h-full w-full max-w-[680px] overflow-hidden border border-white/40 shadow-[var(--shadow-blue)]">
+                <img
+                  src={journeyScenes.boat.src}
+                  alt={journeyScenes.boat.alt}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F1B45]/80 via-[#0F1B45]/25 to-transparent px-6 pt-10 pb-4 text-white">
+                  <p className="text-sm font-medium">
+                    {activeStage === 0
+                      ? 'المركب بيتحرك من شاطئ المنتجع باتجاه الجزيرة'
+                      : 'في قلب بحيرة قارون — الطريق للجزيرة'}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Moving Boat crossing from Right to Left */}
+            {/* Layer 3: Island Arrival — Real Tea & Bedouin Camp Scene with Soft Steam */}
             <div
-              className="absolute bottom-[28%] left-1/2 z-10 w-36 -translate-x-1/2 sm:w-44"
               style={{
-                transform: `translate3d(calc(-50% + ${boatX}%), ${
-                  Math.sin(boatProgress * Math.PI * 3) * 4
-                }px, 0)`,
+                clipPath: landed
+                  ? 'inset(0% 0% 0% 0% round 200px 200px 18px 18px)'
+                  : 'inset(100% 20% 0% 20% round 200px 200px 18px 18px)',
+                opacity: landed ? 1 : 0,
               }}
+              className="absolute inset-0 transition-all duration-900 ease-[var(--ease-entrance)]"
             >
-              <svg viewBox="0 0 200 110" className="h-auto w-full drop-shadow-md" aria-hidden="true">
-                {/* Canopy poles & striped awning */}
-                <line x1="48" y1="68" x2="54" y2="24" stroke="#1B2B66" strokeWidth="2.5" />
-                <line x1="150" y1="68" x2="144" y2="24" stroke="#1B2B66" strokeWidth="2.5" />
-                <path d="M46,26 Q100,14 152,26" stroke="#1F3FB8" strokeWidth="5" fill="none" />
-                <path d="M52,25 L146,25 L142,35 L56,35 Z" fill="#FFFFFF" opacity="0.9" />
-                {/* Egyptian flag accent */}
-                <line x1="100" y1="20" x2="100" y2="4" stroke="#1B2B66" strokeWidth="2" />
-                <rect x="84" y="4" width="16" height="4" fill="#C8352B" />
-                <rect x="84" y="8" width="16" height="4" fill="#FFFFFF" />
-                <rect x="84" y="12" width="16" height="4" fill="#1B2B66" />
-                {/* Boat hull */}
+              <img
+                src={journeyScenes.tea.src}
+                alt={journeyScenes.tea.alt}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center"
+              />
+
+              {/* Subtle animated steam wisps drifting gently above the tea glass */}
+              <svg
+                viewBox="0 0 120 120"
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[38%] left-[31%] h-24 w-24 opacity-60 sm:left-[33%]"
+              >
                 <path
-                  d="M22,68 L176,68 L156,92 L42,92 Z"
-                  fill="#FFFFFF"
-                  stroke="#1B2B66"
-                  strokeWidth="2.5"
-                />
-                <path d="M32,80 L166,80" stroke="#1F3FB8" strokeWidth="4" />
-                {/* Water wake */}
-                <path
-                  d="M168,94 Q182,92 194,96"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
+                  d="M42,92 C36,72 48,54 40,32"
                   fill="none"
-                  opacity="0.85"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  className="tea-steam-path"
+                />
+                <path
+                  d="M58,96 C64,74 52,54 60,30"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  className="tea-steam-path"
+                />
+                <path
+                  d="M72,90 C68,70 78,52 70,34"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="tea-steam-path"
                 />
               </svg>
-            </div>
 
-            {/* Foreground Waves (±8% parallax) */}
-            <svg
-              viewBox="0 0 1200 70"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-[116%] -ms-[8%]"
-              style={{ transform: `translate3d(${fgParallaxX}%, 0, 0)` }}
-            >
-              <path
-                d="M0,36 Q90,14 180,36 T360,36 T540,36 T720,36 T900,36 T1080,36 T1200,36 L1200,70 L0,70 Z"
-                fill="rgba(255,255,255,0.22)"
-              />
-            </svg>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F1B45]/85 via-[#0F1B45]/35 to-transparent px-6 pt-12 pb-5 text-white">
+                <p className="text-base font-medium">
+                  وصلنا الجزيرة: خيمة، وأكل، وكوباية شاي على الرمل
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Subtle Progress Bar */}
+          <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-[var(--navy)]/12">
+            <div
+              className="h-full rounded-full bg-[var(--dome-blue)] transition-all duration-300"
+              style={{ width: `${Math.max(8, Math.round(effectiveProgress * 100))}%` }}
+            />
           </div>
 
           {/* Transparent Fact & TODO Bar */}

@@ -141,8 +141,8 @@
 .highlight-wipe {
   position: relative;
   display: inline-block;
-  padding-inline: 0.22em;
-  padding-block: 0.04em;
+  padding-inline: 0.24em;
+  padding-block: 0.08em 0.16em;
   color: var(--white);
   z-index: 1;
 }
@@ -161,31 +161,6 @@
 
 .highlight-wipe.is-revealed::before {
   transform: scaleX(1);
-}
-
-/* Sea-wave highlight marker for Hero ("قارون") */
-.highlight-wave {
-  position: relative;
-  display: inline-block;
-  padding-inline: 0.34em;
-  padding-block: 0.14em 0.22em;
-  color: var(--white);
-  z-index: 1;
-}
-
-.highlight-wave-svg {
-  position: absolute;
-  inset: -4% -4% -6% -4%;
-  width: 108%;
-  height: 110%;
-  z-index: -1;
-  pointer-events: none;
-  clip-path: inset(0 0 0 100%);
-  transition: clip-path 780ms var(--ease-entrance) 180ms;
-}
-
-.highlight-wave.is-revealed .highlight-wave-svg {
-  clip-path: inset(0 0 0 0);
 }
 
 /* 3D Flip Card utilities for Events section */
@@ -217,34 +192,14 @@
   transform: rotateY(180deg);
 }
 
-/* Boarding-pass ticket perforated notches */
-.ticket-perforated {
-  position: relative;
-}
-
-.ticket-divider {
-  position: relative;
-  border-block-start: 2px dashed rgba(27, 43, 102, 0.18);
-}
-
-.ticket-divider::before,
-.ticket-divider::after {
-  content: "";
-  position: absolute;
-  top: -14px;
-  width: 26px;
-  height: 26px;
-  border-radius: 9999px;
-  background: var(--sky-bottom);
-  box-shadow: inset 0 2px 6px rgba(27, 43, 102, 0.12);
-}
-
-.ticket-divider::before {
-  inset-inline-start: -39px;
-}
-
-.ticket-divider::after {
-  inset-inline-end: -39px;
+/* Boarding-pass ticket perforated seam with centered transparent side cutouts */
+.ticket-seam {
+  background-image:
+    radial-gradient(circle at 0 50%, transparent 13px, #ffffff 13.75px),
+    radial-gradient(circle at 100% 50%, transparent 13px, #ffffff 13.75px);
+  background-size: 51% 100%;
+  background-position: left top, right top;
+  background-repeat: no-repeat;
 }
 
 /* Tea steam animation */
@@ -315,11 +270,6 @@
 
   .highlight-wipe::before {
     transform: scaleX(1) !important;
-  }
-
-  .highlight-wave-svg {
-    clip-path: none !important;
-    transition: opacity 200ms ease !important;
   }
 
   .tea-steam-path,
